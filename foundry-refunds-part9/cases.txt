@@ -1,0 +1,6 @@
+A in transit 4 expected WAIT actual WAIT
+B in transit 5 expected REVIEW actual REVIEW
+C in transit 6 expected REVIEW actual REVIEW
+D delivered 5 expected INVESTIGATE actual INVESTIGATE
+E refunded 5 expected CHECK_REFUND actual CHECK_REFUND
+F unknown None expected VERIFY_ORDER actual VERIFY_ORDER

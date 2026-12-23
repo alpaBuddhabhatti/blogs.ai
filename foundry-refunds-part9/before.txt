@@ -1,0 +1,16 @@
+Case A
+OrderAgent: Your order A is in transit and 4 days past the promised delivery date.
+PolicyAgent: R1. If a parcel is still in transit at least 5 calendar days after its promised date, recommend refund review. Earlier, check tracking and wait.
+Python route: WAIT Expected: WAIT
+ResponseAgent: Your order A is still in transit and 4 days past the promised delivery date. Please continue to monitor the tracking, and if it remains undelivered after 5 days past the promised date, you can request a refund review then. Thank you for your patience.
+Case B
+OrderAgent: Order B is in transit and 5 days past the promised delivery date.
+PolicyAgent: R1. If a parcel is still in transit at least 5 calendar days after its promised date, recommend refund review. Earlier, check tracking and wait.
+Python route: REVIEW Expected: REVIEW
+ResponseAgent: Your order is still in transit but delayed by 5 days. We recommend reviewing for a refund. We will now proceed with the refund review process and update you soon. Thank you for your patience.
+Case D
+OrderAgent: Order D was delivered 5 days past the promised date.
+PolicyAgent: R2. If marked delivered but reported missing, open a delivery investigation instead.
+Python route: INVESTIGATE Expected: INVESTIGATE
+ResponseAgent: Your order D was delivered but is reported missing. We will open a delivery investigation to locate your package. Please allow us some time to look into this and we'll update you with any findings.
+

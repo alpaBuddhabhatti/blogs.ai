@@ -1,0 +1,18 @@
+Case A
+OrderAgent: Your order A is still in transit and is currently 4 days past the promised delivery date. While it hasn't arrived yet, I am unable to offer a refund at this time. Please allow a bit more time for delivery, and if you need further assistance, feel free to reach out.
+PolicyAgent: R1. If a parcel is still in transit at least 5 calendar days after its promised date, recommend refund review. Earlier, check tracking and wait.
+Python route: WAIT Expected: WAIT
+Internal draft only: Your order A is still in transit and 4 days past the promised delivery date. Please allow a little more time for delivery. If it remains undelivered after an additional day, feel free to contact us again for further assistance.
+Customer preview: Please check tracking again on day five after the promised date if the parcel is still missing.
+Case B
+OrderAgent: Your order B is currently in transit and is delayed by 5 days past the promised date. While I cannot offer a refund at this time, I will keep monitoring the status and inform you of any updates. Thank you for your patience.
+PolicyAgent: R1. If a parcel is still in transit at least 5 calendar days after its promised date, recommend refund review. Earlier, check tracking and wait.
+Python route: REVIEW Expected: REVIEW
+Internal draft only: Your order B is 5 days delayed and still in transit. I recommend submitting a refund review for this issue. Please contact our support team to initiate the review process. Thank you for your understanding and patience.
+Customer preview: You can request a refund review now. A refund still needs approval.
+Case D
+OrderAgent: Your order D was marked as delivered but is currently 5 days past the promise date. Since the order is reported as delivered, a refund is not possible. Please check with others at your delivery address or contact the carrier for more details.
+PolicyAgent: R2. If marked delivered but reported missing, open a delivery investigation instead.
+Python route: INVESTIGATE Expected: INVESTIGATE
+Internal draft only: Your order D shows as delivered but is 5 days late. Please check with others at your address and the carrier. We will now open a delivery investigation to help locate your package.
+Customer preview: Tracking shows delivered. Please contact support to request a delivery investigation.
