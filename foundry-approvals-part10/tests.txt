@@ -1,0 +1,12 @@
+test_approve (test_review.ReviewTests.test_approve) ... ok
+test_cannot_reverse_or_reopen (test_review.ReviewTests.test_cannot_reverse_or_reopen) ... ok
+test_day_four (test_review.ReviewTests.test_day_four) ... ok
+test_invalid_input (test_review.ReviewTests.test_invalid_input) ... ok
+test_pending_survives_restart (test_review.ReviewTests.test_pending_survives_restart) ... ok
+test_policy_mismatch (test_review.ReviewTests.test_policy_mismatch) ... ok
+test_reject (test_review.ReviewTests.test_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.153s
+
+OK

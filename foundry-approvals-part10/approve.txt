@@ -1,0 +1,20 @@
+python main.py submit B --lab one --live
+Lab one | Simulation only | No payments or emails
+Foundry File Search | refunds.txt | R1
+Order B | In transit | 5 days late | PENDING
+Customer preview: Your request is awaiting review.
+
+python main.py review B --lab one
+Lab one | Simulation only | No payments or emails
+Order B | In transit | 5 days late | PENDING
+Customer preview: Your request is awaiting review.
+R1. If a parcel is still in transit at least 5 calendar days after the
+promised delivery date, the customer may request a refund review.
+R4. Human approval is required before payment.
+Decision (approve/reject): approve
+Reviewer (demo alias): Alex
+Internal reason: Carrier confirmed parcel loss.
+Order B | In transit | 5 days late | APPROVED
+Reviewer: Alex | 2026-12-24T18:31:03+00:00
+Internal note: Carrier confirmed parcel loss.
+Customer preview: Your refund was approved. Payment has not been issued.
