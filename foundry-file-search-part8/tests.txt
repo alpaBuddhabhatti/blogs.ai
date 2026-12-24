@@ -1,0 +1,10 @@
+test_changed_threshold (test_policy.EvidenceTests.test_changed_threshold) ... ok
+test_exact_quote (test_policy.EvidenceTests.test_exact_quote) ... ok
+test_missing_search_evidence (test_policy.EvidenceTests.test_missing_search_evidence) ... ok
+test_unsupported_question (test_policy.EvidenceTests.test_unsupported_question) ... ok
+test_wrong_file (test_policy.EvidenceTests.test_wrong_file) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.007s
+
+OK

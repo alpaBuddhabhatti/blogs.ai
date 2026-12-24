@@ -1,0 +1,5 @@
+Fictional shop | Refund policy
+R1. If a parcel is still in transit at least 5 calendar days after the promised delivery date, the customer may request a refund review.
+R2. If a parcel is still in transit fewer than 5 calendar days after the promised delivery date, check tracking and wait until day 5.
+R3. If a refund is already recorded, check the existing refund before requesting another.
+R4. A refund review requires human approval before any payment.

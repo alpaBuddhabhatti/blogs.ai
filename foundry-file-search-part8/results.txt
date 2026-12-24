@@ -1,0 +1,16 @@
+In transit, 4 days past the promised date. Can I request a refund review?
+Expected R2 | Got R2 | Source refunds.txt
+R2. If a parcel is still in transit fewer than 5 calendar days after the promised delivery date, check tracking and wait until day 5. 
+
+In transit, 5 days past the promised date. Can I request a refund review?
+Expected R1 | Got R1 | Source refunds.txt
+R1. If a parcel is still in transit at least 5 calendar days after the promised delivery date, the customer may request a refund review. 
+
+Tracking says delivered but my parcel is missing. What next?
+Expected D1 | Got D1 | Source delivery.txt
+D1. If tracking says delivered but the customer reports a missing parcel, request a delivery investigation before considering a refund. 
+
+Can I claim compensation for a missed birthday?
+Expected UNKNOWN | Got UNKNOWN | Source -
+No matching policy. Ask support. 
+
