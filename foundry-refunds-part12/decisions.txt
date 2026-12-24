@@ -1,0 +1,16 @@
+Reviewer simulation  /  CLI excerpts
+
+Order B  |  Alex  |  APPROVE
+Carrier confirmed loss.
+Order B | PENDING | Power Fx: WAIT
+Customer preview: Your request is awaiting review.
+Order B | APPROVED | Power Fx: PAYMENT_REVIEW
+Customer preview: Your refund was approved. Payment has not been issued.
+
+Order C  |  Sam  |  REJECT
+Customer confirmed arrival.
+Order C | PENDING | Power Fx: WAIT
+Customer preview: Your request is awaiting review.
+Order C | REJECTED | Power Fx: DECLINED
+Customer preview: Your request was declined. Please contact support for
+details.

@@ -1,0 +1,44 @@
+My parcel hasn't arrived. Can I get a refund?
+
+Order B
+MCP: {'id': 'B', 'status': 'in transit', 'days': 5}
+Order Agent: Order B is in transit and delayed by 5 days since the promised delivery date.
+Policy Agent: refunds.txt R1
+Internal draft: "You may request a refund review since your parcel is in transit and delayed by 5 days after the promised delivery date."
+Order B | PENDING | Power Fx: WAIT
+Customer preview: Your request is awaiting review.
+
+Order C
+MCP: {'id': 'C', 'status': 'in transit', 'days': 6}
+Order Agent: Order C is in transit, running 6 days late from the promised delivery date.
+Policy Agent: refunds.txt R1
+Internal draft: "You may request a refund review since your parcel is in transit and 6 days late from the promised delivery date."
+Order C | PENDING | Power Fx: WAIT
+Customer preview: Your request is awaiting review.
+
+Order A
+MCP: {'id': 'A', 'status': 'in transit', 'days': 4}
+Order Agent: Order A is in transit and delayed by 4 days past the promised delivery date.
+Policy Agent: refunds.txt R2
+Internal draft: "Check the tracking information and wait until day 5 after the promised delivery date before requesting a refund."
+Customer preview: Please check tracking again on day five after the promised date.
+
+Order D
+MCP: {'id': 'D', 'status': 'delivered', 'days': 5}
+Order Agent: Delivered on the promised date; no delay or early delivery details provided.
+Unverified policy evidence.
+STOP | Check the record. No customer reply.
+
+Order E
+MCP: {'id': 'E', 'status': 'refunded', 'days': 5}
+Order Agent: Order refunded; tracking details unavailable. No event date provided.
+Policy Agent: refunds.txt R3
+Internal draft: "R3. If a refund is already recorded, check the existing refund before requesting another."
+Customer preview: A refund is already recorded. Please check its status with support.
+
+Order F
+MCP: Order not found
+Order Agent: No tracking record available for this order; status and delivery timeline cannot be determined.
+Policy Agent: delivery.txt D2
+Internal draft: "Please verify your order number and provide it so we can assist you further with your parcel status and refund request."
+Customer preview: Please verify your order number so we can look it up.

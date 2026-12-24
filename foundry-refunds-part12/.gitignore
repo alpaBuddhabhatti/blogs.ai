@@ -1,0 +1,7 @@
+bin/
+obj/
+.env
+.venv/
+__pycache__/
+*.sqlite*
+*.log

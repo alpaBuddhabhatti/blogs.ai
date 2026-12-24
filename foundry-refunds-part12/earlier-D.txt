@@ -1,0 +1,6 @@
+Order D
+MCP: {'id': 'D', 'status': 'delivered', 'days': 5}
+Order Agent: Status: Delivered. Delay: 5 days.
+Policy Agent: delivery.txt D1
+Internal draft: Recommend initiating a delivery investigation due to reported missing parcel despite tracking showing delivered five days ago before deciding on any refund.
+Customer preview: Tracking shows delivered. Please ask support to investigate.

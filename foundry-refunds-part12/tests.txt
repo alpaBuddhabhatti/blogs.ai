@@ -1,0 +1,20 @@
+test_01_mcp_six_orders (test_refunds.RefundTests.test_01_mcp_six_orders) ... ok
+test_02_threshold (test_refunds.RefundTests.test_02_threshold) ... ok
+test_03_pending_after_restart (test_refunds.RefundTests.test_03_pending_after_restart) ... ok
+test_04_approve_unpaid (test_refunds.RefundTests.test_04_approve_unpaid) ... ok
+test_05_reject_private_note (test_refunds.RefundTests.test_05_reject_private_note) ... ok
+test_06_block_duplicate (test_refunds.RefundTests.test_06_block_duplicate) ... ok
+test_07_missing_reviewer (test_refunds.RefundTests.test_07_missing_reviewer) ... ok
+test_08_unknown_status (test_refunds.RefundTests.test_08_unknown_status) ... ok
+test_09_invalid_inputs (test_refunds.RefundTests.test_09_invalid_inputs) ... ok
+test_10_wrong_policy (test_refunds.RefundTests.test_10_wrong_policy) ... ok
+test_11_no_order_no_approval (test_refunds.RefundTests.test_11_no_order_no_approval) ... ok
+test_12_wrong_order (test_refunds.RefundTests.test_12_wrong_order) ... ok
+test_13_bad_evidence_stops_order (test_refunds.RefundTests.test_13_bad_evidence_stops_order) ... ok
+test_14_fabricated_source (test_refunds.RefundTests.test_14_fabricated_source) ... ok
+test_15_preview_ignores_generated_promise (test_refunds.RefundTests.test_15_preview_ignores_generated_promise) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 12.388s
+
+OK

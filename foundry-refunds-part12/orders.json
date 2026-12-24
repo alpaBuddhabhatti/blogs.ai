@@ -1,0 +1,7 @@
+[
+  {"id":"A","status":"in transit","days":4},
+  {"id":"B","status":"in transit","days":5},
+  {"id":"C","status":"in transit","days":6},
+  {"id":"D","status":"delivered","days":5},
+  {"id":"E","status":"refunded","days":5}
+]

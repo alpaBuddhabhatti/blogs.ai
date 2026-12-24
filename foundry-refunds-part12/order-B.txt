@@ -1,0 +1,13 @@
+python main.py submit B C A D E F --live
+
+My parcel hasn't arrived. Can I get a refund?
+
+Order B
+MCP: {'id': 'B', 'status': 'in transit', 'days': 5}
+Order Agent: Order B is in transit and delayed by 5 days since the promised
+delivery date.
+Policy Agent: refunds.txt R1
+Internal draft: "You may request a refund review since your parcel is in
+transit and delayed by 5 days after the promised delivery date."
+Order B | PENDING | Power Fx: WAIT
+Customer preview: Your request is awaiting review.

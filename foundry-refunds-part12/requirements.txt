@@ -1,0 +1,7 @@
+azure-ai-projects==2.7.0
+openai==3.76.1
+azure-identity==1.27.0
+python-dotenv==1.2.4
+agent-framework-core==1.24.0
+mcp==2.3.0
+tenacity==9.1.4
