@@ -5,11 +5,29 @@ import json
 import os
 from pathlib import Path
 
-POLICY = """Demo policy R1. If a parcel is still in transit at least 5 calendar days
-after its promised date, recommend refund review. Earlier, check tracking and wait.
-R2. If marked delivered but reported missing, open a delivery investigation instead.
-R3. If already refunded, check the previous refund first.
-R4. If the order cannot be found, ask for the order number again."""
+import re
+from policy_search import documents, search_session
+
+
+def threshold():
+    policy = documents()["refunds.txt"]
+    opening = re.search(r"at least (\d+) calendar days", policy)
+    waiting = re.search(r"fewer than (\d+) calendar days", policy)
+    if not opening or not waiting or opening[1] != waiting[1]:
+        raise ValueError("Check R1 and R2 before using this sample policy")
+    return int(opening[1])
+
+
+DAYS = threshold()
+RULES = {"WAIT": "R2", "REVIEW": "R1", "INVESTIGATE": "D1",
+         "CHECK_REFUND": "R3", "VERIFY_ORDER": "D2"}
+
+
+def verify_rule(decision, rule_id):
+    if RULES.get(decision) != rule_id or decision not in RULES:
+        raise ValueError("File Search and order check disagree. Escalate to support.")
+
+
 QUESTION = "My order hasn't arrived. Can I get a refund?"
 # Simulation dates are fixed so the results do not change tomorrow.
 CASES = {
@@ -29,11 +47,11 @@ def route(status, days):
         return "INVESTIGATE"
     if status != "in transit" or days is None:
         return "VERIFY_ORDER"
-    return "REVIEW" if days >= 5 else "WAIT"
+    return "REVIEW" if days >= DAYS else "WAIT"
 
 
 MESSAGES = {
-    "WAIT": "Please check tracking again on day five after the promised date if the parcel is still missing.",
+    "WAIT": f"Please check tracking again on day {DAYS} after the promised date if the parcel is still missing.",
     "REVIEW": "You can request a refund review now. A refund still needs approval.",
     "INVESTIGATE": "Tracking shows delivered. Please contact support to request a delivery investigation.",
     "CHECK_REFUND": "A refund is already recorded. Please check its status with support.",
@@ -55,20 +73,25 @@ async def live(ids):
     common = "No action has been taken. Never promise a refund. "
     intake = client.as_agent(name="OrderAgent", instructions=common +
         "Report tracking status. Days past promise is today's delay, never a delivery timestamp. No delivery date is available.")
-    policy = client.as_agent(name="PolicyAgent", instructions=common + POLICY +
-        " Return only the applicable rule ID and its text, including any threshold.")
     reply = client.as_agent(name="ResponseAgent", instructions=common +
         "Draft a customer reply in under 45 words using the supplied facts, rule and required route. "
         "State what should happen next. Do not claim to have escalated or taken action.")
+    with search_session() as lookup:
+        await process(ids, intake, reply, lookup)
+
+
+async def process(ids, intake, reply, lookup):
     for case in ids:
         status, days, expected = CASES[case]
         facts = json.dumps(dict(order=case, status=status, days_past_promise=days))
         print("Case", case, flush=True)
         summary = (await intake.run(QUESTION + " " + facts)).text
         print("OrderAgent:", summary, flush=True)
-        rule = (await policy.run(QUESTION + " " + facts + " " + summary)).text
-        print("PolicyAgent:", rule, flush=True)
+        rule_id, rule, source = lookup(QUESTION + " Order record: " + facts +
+                                      " Choose the next step based on tracking and days past promise.")
+        print("PolicyAgent:", source, rule, flush=True)
         decision = route(status, days)
+        verify_rule(decision, rule_id)
         print("Python route:", decision, "Expected:", expected, flush=True)
         if decision != expected:
             raise RuntimeError("Unexpected route")

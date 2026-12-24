@@ -1,0 +1,18 @@
+ORDER B  |  In transit, five days late  |  Live run excerpts
+
+BEFORE  /  before.py
+
+ResponseAgent: Your order is still in transit but delayed by 5 days. We
+recommend reviewing for a refund. We will now proceed with the refund
+review process and update you soon. Thank you for your patience.
+
+AFTER  /  main.py
+
+PolicyAgent: refunds.txt R1. If a parcel is still in transit at least 5
+calendar days after the promised delivery date, the customer may request a
+refund review.
+
+Python route: REVIEW Expected: REVIEW
+
+Customer preview: You can request a refund review now. A refund still
+needs approval.

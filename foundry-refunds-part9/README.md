@@ -1,6 +1,8 @@
 # Part 9 · A refund review is not a refund
 
-A fictional shop uses a five-calendar-day threshold. This is a teaching example, not a real refund policy. No customer messages, tickets or payments are sent. The order records and policy are in [main.py](main.py). The demo uses an inline policy and local Python orchestration, without a search index or a hosted workflow.
+A fictional shop uses a five-calendar-day threshold. This is a teaching example, not a real refund policy. No customer messages, tickets or payments are sent. Open [main.py](main.py) for the sample records. This standalone folder includes copies of the [Part 8](../foundry-file-search-part8/) files [delivery.txt](delivery.txt), [refunds.txt](refunds.txt) and [policy_search.py](policy_search.py). Python runs locally and uses Foundry File Search in live mode.
+
+![Three roles and the customer preview](part9-workflow.png)
 
 ## Start offline
 
@@ -15,7 +17,7 @@ python main.py
 python -m unittest -v
 ~~~
 
-If activation is blocked, replace python with .\.venv\Scripts\python.exe. No Azure account or pip packages are needed for the offline checks. Compare the six expected and actual routes with [cases.txt](cases.txt). Five test methods should pass. These test Python routing and message selection, not the quality of a model's prose.
+If activation is blocked, replace python with .\.venv\Scripts\python.exe. No Azure account or pip packages are needed for the offline checks. Compare the six expected and actual routes with [cases.txt](cases.txt). Eight test methods should pass. These test Python routing and message selection, not the quality of a model's prose.
 
 | Case | Tracking | Days past promise | Expected | Observed offline |
 |---|---|---:|---|---|
@@ -28,7 +30,7 @@ If activation is blocked, replace python with .\.venv\Scripts\python.exe. No Azu
 
 ## Run the agents
 
-Use an Azure subscription, a Foundry project with an accessible chat deployment and Azure CLI. [Create a project and find both settings](../foundry-multi-agent-part7/README.md#3-connect-to-foundry). Each case calls three agents. Live runs send fictional data to your model and may incur charges.
+Use an Azure subscription, a Foundry project with a chat deployment supporting the Responses API, JSON output and File Search and Azure CLI. [Create a project and find both settings](../foundry-multi-agent-part7/README.md#3-connect-to-foundry). Each case uses three agent roles. The revised run needs permission to create files and vector stores. It uploads two fictional documents and attempts to remove both copies and the temporary store on exit. Check for leftovers after interruptions. Live runs send fictional data to your model and may incur charges.
 
 ~~~powershell
 python -m pip install -r requirements.txt
@@ -44,10 +46,16 @@ python before.py --live A B D
 python main.py --live A B D
 ~~~
 
-OrderAgent summarises a fixture. PolicyAgent identifies the matching rule. ResponseAgent drafts a reply. Python uses the original record for the route. The first version prints the raw draft. The revised version keeps it internal and displays a fixed preview for each route. No agent can execute a refund. You can run a single case with python main.py --live B.
+The baseline in [before.py](before.py) uses an inline policy. It prints the model draft so you can inspect what it promises. The current version in [main.py](main.py) works as follows.
+
+1. OrderAgent summarises the record. The original record goes directly to the policy lookup so an inaccurate summary cannot change that search.
+2. The Part 8 policy agent retrieves a clause through File Search. Python checks the quote, source and rule ID. It reads the day threshold from R1 and R2 and checks that they agree. A missing or conflicting rule stops the demo.
+3. ResponseAgent drafts an internal reply from the record, summary, clause and route. The customer preview uses predefined text for the verified route. Nothing is sent.
 
 ## Compare the runs
 
-Read [before.txt](before.txt) and [after.txt](after.txt). On B, the first draft promised a review. The revised preview tells the customer how to request one. On D, the internal draft still promised an investigation. Only the fixed preview is intended for the customer. Wording varies across model calls. These are captured runs, not guarantees.
+Read [before.txt](before.txt) and [after.txt](after.txt). These are examples from separate live runs. Model wording can change. Compare the original draft with the customer preview for B. Only a human can approve a refund under this fictional policy.
 
-Try changing the threshold in a copy of the code. Check that the boundary test fails before updating expectations. Keep policy wording and code in sync. For production, use authenticated order data and an actual approval record before reporting an action.
+![Selected output from the two live runs](part9-comparison.jpg)
+
+Try **python main.py --live B** for a single case. If you see a disagreement, inspect the order, rule and source file. Never bypass a failed check. The simple threshold parser assumes the sample wording and is for this exercise only. In production, maintain reviewed structured rules, verify customer identity and require a recorded approval before taking action.

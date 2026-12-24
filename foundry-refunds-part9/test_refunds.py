@@ -21,3 +21,18 @@ class RefundTests(unittest.TestCase):
 
     def test_delivered_overrides_delay(self):
         self.assertEqual(route("delivered", 12), "INVESTIGATE")
+
+class PolicyTests(unittest.TestCase):
+    def test_mismatched_rule_stops(self):
+        from main import verify_rule
+        with self.assertRaises(ValueError):
+            verify_rule("WAIT", "R1")
+
+    def test_unknown_stops(self):
+        from main import verify_rule
+        with self.assertRaises(ValueError):
+            verify_rule("REVIEW", "UNKNOWN")
+
+    def test_policy_matches(self):
+        from main import verify_rule
+        verify_rule("REVIEW", "R1")

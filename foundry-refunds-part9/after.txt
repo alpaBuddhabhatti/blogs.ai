@@ -1,18 +1,18 @@
 Case A
-OrderAgent: Your order A is still in transit and is currently 4 days past the promised delivery date. While it hasn't arrived yet, I am unable to offer a refund at this time. Please allow a bit more time for delivery, and if you need further assistance, feel free to reach out.
-PolicyAgent: R1. If a parcel is still in transit at least 5 calendar days after its promised date, recommend refund review. Earlier, check tracking and wait.
+OrderAgent: Your order A is currently in transit and is delayed by 4 days. We understand the inconvenience this may cause and are monitoring the situation closely. Please rest assured that your order is on its way.
+PolicyAgent: refunds.txt R2. If a parcel is still in transit fewer than 5 calendar days after the promised delivery date, check tracking and wait until day 5.
 Python route: WAIT Expected: WAIT
-Internal draft only: Your order A is still in transit and 4 days past the promised delivery date. Please allow a little more time for delivery. If it remains undelivered after an additional day, feel free to contact us again for further assistance.
-Customer preview: Please check tracking again on day five after the promised date if the parcel is still missing.
+Internal draft only: Your order A is delayed by 4 days but is still in transit. Please allow until day 5 for delivery. We appreciate your patience and recommend checking the tracking for updates in the meantime.
+Customer preview: Please check tracking again on day 5 after the promised date if the parcel is still missing.
 Case B
-OrderAgent: Your order B is currently in transit and is delayed by 5 days past the promised date. While I cannot offer a refund at this time, I will keep monitoring the status and inform you of any updates. Thank you for your patience.
-PolicyAgent: R1. If a parcel is still in transit at least 5 calendar days after its promised date, recommend refund review. Earlier, check tracking and wait.
+OrderAgent: Your order B is currently in transit and is delayed by 5 days past the promised delivery date. While I can't process a refund, please rest assured that your order is on its way. If you need any further assistance, feel free to ask!
+PolicyAgent: refunds.txt R1. If a parcel is still in transit at least 5 calendar days after the promised delivery date, the customer may request a refund review.
 Python route: REVIEW Expected: REVIEW
-Internal draft only: Your order B is 5 days delayed and still in transit. I recommend submitting a refund review for this issue. Please contact our support team to initiate the review process. Thank you for your understanding and patience.
+Internal draft only: Your order B is delayed by 5 days and still in transit. You may request a refund review if you wish. Please confirm if you'd like us to proceed with this review. Let us know how we can assist you further.
 Customer preview: You can request a refund review now. A refund still needs approval.
 Case D
-OrderAgent: Your order D was marked as delivered but is currently 5 days past the promise date. Since the order is reported as delivered, a refund is not possible. Please check with others at your delivery address or contact the carrier for more details.
-PolicyAgent: R2. If marked delivered but reported missing, open a delivery investigation instead.
+OrderAgent: Your order D shows as delivered but is currently 5 days past the promised delivery date. Since the status is marked as delivered, a refund cannot be issued. Please check with your local delivery carrier or neighbors to see if the package was left nearby. Let me know if you need further assistance.
+PolicyAgent: delivery.txt D1. If tracking says delivered but the customer reports a missing parcel, request a delivery investigation before considering a refund.
 Python route: INVESTIGATE Expected: INVESTIGATE
-Internal draft only: Your order D shows as delivered but is 5 days late. Please check with others at your address and the carrier. We will now open a delivery investigation to help locate your package.
+Internal draft only: Your order D shows as delivered but is 5 days past the promised date. Please check with your local carrier or neighbors for the package. We will initiate a delivery investigation to help locate it. Let me know if you need further assistance.
 Customer preview: Tracking shows delivered. Please contact support to request a delivery investigation.
