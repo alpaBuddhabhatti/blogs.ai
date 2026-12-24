@@ -1,0 +1,21 @@
+Saved status: PENDING | Reviewer present: False
+Power Fx route: WAIT
+Await a decision. No final reply.
+
+Saved status: APPROVED | Reviewer present: True
+Power Fx route: PAYMENT_REVIEW
+Queue for a payment check. No payment issued.
+
+Saved status: REJECTED | Reviewer present: True
+Power Fx route: DECLINED
+Preview a decline. No email sent.
+
+Saved status: APPROVED | Reviewer present: False
+Power Fx route: CHECK_RECORD
+Stop for a record check. No customer message.
+
+Saved status: UNKNOWN | Reviewer present: True
+Power Fx route: CHECK_RECORD
+Stop for a record check. No customer message.
+
+PASS | All four routes, unexpected status and missing order

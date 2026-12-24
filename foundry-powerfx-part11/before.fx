@@ -1,0 +1,1 @@
+If(Local.Status = "APPROVED", "PAYMENT_REVIEW", "DECLINED")

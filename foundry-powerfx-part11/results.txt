@@ -1,0 +1,14 @@
+Order B  |  Power Fx comparison  |  Simulation only
+ID  Status       Reviewer  Before          After           Expected        Test
+01  PENDING      -         DECLINED        WAIT            WAIT            PASS
+02  APPROVED     Alex      PAYMENT_REVIEW  PAYMENT_REVIEW  PAYMENT_REVIEW  PASS
+03  REJECTED     Sam       DECLINED        DECLINED        DECLINED        PASS
+04  APPROVED     -         PAYMENT_REVIEW  CHECK_RECORD    CHECK_RECORD    PASS
+05  REJECTED     -         DECLINED        CHECK_RECORD    CHECK_RECORD    PASS
+06  CANCELLED    Alex      DECLINED        CHECK_RECORD    CHECK_RECORD    PASS
+07  (blank)      -         DECLINED        CHECK_RECORD    CHECK_RECORD    PASS
+08   approved    Alex      PAYMENT_REVIEW  PAYMENT_REVIEW  PAYMENT_REVIEW  PASS
+09  PENDING      Alex      DECLINED        WAIT            WAIT            PASS
+10  APPROVED     -         PAYMENT_REVIEW  CHECK_RECORD    CHECK_RECORD    PASS
+
+Before: 3/10 matched     After: 10/10 matched

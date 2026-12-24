@@ -1,0 +1,5 @@
+bin/
+obj/
+*.sqlite*
+.env
+__pycache__/
